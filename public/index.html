@@ -78,6 +78,13 @@
   "actif": true,
   "competences": ["UI", "UX", "Design system"]
 }</textarea>
+              <details class="schema-control" id="xsd-control" hidden>
+                <summary>Valider avec un schéma XSD (facultatif)</summary>
+                <div class="schema-body">
+                  <p>Schéma autonome, 256 Ko maximum. Les imports et inclusions externes ne sont pas chargés.</p>
+                  <textarea id="xsd-schema" spellcheck="false" aria-label="Schéma XSD" placeholder="&lt;xs:schema xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot;&gt;…&lt;/xs:schema&gt;"></textarea>
+                </div>
+              </details>
               <div class="panel-footer">
                 <span id="input-count">0 caractères</span>
                 <button class="text-button" id="clear-input" type="button">Effacer</button>

@@ -8,6 +8,8 @@ const inputCount = document.querySelector('#input-count');
 const outputCount = document.querySelector('#output-count');
 const copyButton = document.querySelector('#copy-output');
 const downloadButton = document.querySelector('#download-output');
+const xsdControl = document.querySelector('#xsd-control');
+const xsdSchema = document.querySelector('#xsd-schema');
 
 const formatNames = { json: 'JSON', yaml: 'YAML', xml: 'XML', csv: 'CSV', toml: 'TOML' };
 const formatIcons = { json: '{ }', yaml: '≋', xml: '</>', csv: '▦', toml: 'T' };
@@ -15,6 +17,7 @@ const formatIcons = { json: '{ }', yaml: '≋', xml: '</>', csv: '▦', toml: 'T
 function updateFormatLabels() {
   document.querySelector('#source-badge').textContent = formatNames[sourceFormat.value];
   document.querySelector('#target-badge').textContent = formatNames[targetFormat.value];
+  xsdControl.hidden = sourceFormat.value !== 'xml';
   for (const [select, iconId] of [
     [sourceFormat, '#source-format-icon'],
     [targetFormat, '#target-format-icon'],
@@ -37,10 +40,15 @@ function clearResult() {
   downloadButton.disabled = true;
 }
 
-sourceFormat.addEventListener('change', updateFormatLabels);
+sourceFormat.addEventListener('change', () => {
+  updateFormatLabels();
+  clearResult();
+  feedback.textContent = '';
+});
 targetFormat.addEventListener('change', updateFormatLabels);
 sourceInput.addEventListener('input', updateInputCount);
 sourceInput.addEventListener('input', clearResult);
+xsdSchema.addEventListener('input', clearResult);
 
 document.querySelector('#swap-formats').addEventListener('click', () => {
   const previousSource = sourceFormat.value;
@@ -48,6 +56,7 @@ document.querySelector('#swap-formats').addEventListener('click', () => {
   targetFormat.value = previousSource;
   const previousInput = sourceInput.value;
   sourceInput.value = output.value || previousInput;
+  xsdSchema.value = '';
   clearResult();
   updateFormatLabels();
   updateInputCount();
@@ -74,6 +83,7 @@ convertButton.addEventListener('click', async () => {
         content: sourceInput.value,
         sourceFormat: sourceFormat.value,
         targetFormat: targetFormat.value,
+        xsdSchema: sourceFormat.value === 'xml' ? xsdSchema.value : '',
       }),
     });
     const result = await response.json();

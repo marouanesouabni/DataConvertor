@@ -8,12 +8,13 @@
     "test": "node --test"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18.17.0 <19 || >=20.3.0 <21 || >=21.1.0"
   },
   "dependencies": {
     "csv-parse": "^7.0.3",
     "csv-stringify": "^6.1.0",
     "fast-xml-parser": "^5.2.5",
+    "@zugferd/xsd-validator": "^0.1.2",
     "smol-toml": "^1.9.1",
     "yaml": "^2.8.1"
   }

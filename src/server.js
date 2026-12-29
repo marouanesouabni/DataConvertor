@@ -79,7 +79,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === 'POST' && pathname === '/api/convert') {
       const payload = await readJsonBody(request);
       try {
-        const output = convert(payload);
+        const output = await convert(payload);
         sendJson(response, 200, { output });
       } catch (error) {
         sendJson(response, 422, { error: error.message });

@@ -73,6 +73,12 @@ textarea { display: block; width: 100%; height: 220px; resize: vertical; padding
 textarea::placeholder { color: #adb6b4; }
 #output { color: #3e6e60; }
 .panel-footer { height: 38px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 15px; border-top: 1px solid #edf0ef; color: #9aa4a2; background: #fff; font-size: 10px; }
+.schema-control { border-top: 1px solid #edf0ef; background: #fff; }
+.schema-control[hidden] { display: none; }
+.schema-control summary { padding: 10px 15px; color: #658078; cursor: pointer; font-size: 10px; font-weight: 600; }
+.schema-body { padding: 0 12px 12px; }
+.schema-body p { margin: 0 0 8px; color: #87938f; font-size: 10px; line-height: 1.5; }
+.schema-body textarea { height: 130px; min-height: 90px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .text-button { padding: 5px 2px; border: 0; color: #75827f; background: transparent; font-size: 10px; }
 .text-button:hover:not(:disabled) { color: var(--green); }
 .text-button:disabled { cursor: not-allowed; opacity: .48; }

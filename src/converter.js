@@ -3,6 +3,7 @@ const { XMLBuilder, XMLParser, XMLValidator } = require('fast-xml-parser');
 const { parse: parseCsv } = require('csv-parse/sync');
 const { stringify: stringifyCsv } = require('csv-stringify/sync');
 const TOML = require('smol-toml');
+const { XsdValidator } = require('@zugferd/xsd-validator');
 
 const formats = [
   { id: 'json', label: 'JSON', extension: 'json' },
@@ -20,7 +21,34 @@ const xmlOptions = {
   trimValues: true,
 };
 
-function parseInput(text, format) {
+const maxXsdBytes = 256 * 1024;
+
+async function validateXmlSchema(text, schema) {
+  if (schema === undefined || schema === null) {
+    return;
+  }
+  if (Buffer.byteLength(schema, 'utf8') > maxXsdBytes) {
+    throw new Error('Le schéma XSD ne peut pas dépasser 256 Ko.');
+  }
+  if (schema.trim() === '') {
+    return;
+  }
+
+  let validator;
+  try {
+    validator = await XsdValidator.create(schema);
+  } catch (error) {
+    throw new Error(`Schéma XSD invalide ou non autonome : ${error.message}`);
+  }
+
+  try {
+    validator.validateOrThrow(text);
+  } catch (error) {
+    throw new Error(`Le XML ne respecte pas le schéma XSD : ${error.message}`);
+  }
+}
+
+async function parseInput(text, format, xsdSchema) {
   if (typeof text !== 'string' || text.trim() === '') {
     throw new Error('Saisissez des données à convertir.');
   }
@@ -43,6 +71,10 @@ function parseInput(text, format) {
       if (validation !== true) {
         throw new Error(validation.err.msg);
       }
+      if (xsdSchema !== undefined && xsdSchema !== null && typeof xsdSchema !== 'string') {
+        throw new Error('Le schéma XSD doit être fourni sous forme de texte.');
+      }
+      await validateXmlSchema(text, xsdSchema);
       return new XMLParser(xmlOptions).parse(text);
     }
     default:
@@ -106,21 +138,27 @@ function serialize(value, format) {
   }
 }
 
-function convert({ content, sourceFormat, targetFormat }) {
+async function convert({ content, sourceFormat, targetFormat, xsdSchema }) {
   const validFormat = (format) => formats.some(({ id }) => id === format);
   if (!validFormat(sourceFormat) || !validFormat(targetFormat)) {
     throw new Error('Sélectionnez un format source et un format de destination valides.');
+  }
+  if (xsdSchema !== undefined && xsdSchema !== null && typeof xsdSchema !== 'string') {
+    throw new Error('Le schéma XSD doit être fourni sous forme de texte.');
+  }
+  if (sourceFormat !== 'xml' && typeof xsdSchema === 'string' && xsdSchema.trim() !== '') {
+    throw new Error('Le schéma XSD s’applique uniquement aux données XML source.');
   }
 
   if (sourceFormat === targetFormat) {
     if (typeof content !== 'string' || content.trim() === '') {
       throw new Error('Saisissez des données à convertir.');
     }
-    parseInput(content, sourceFormat);
+    await parseInput(content, sourceFormat, xsdSchema);
     return content;
   }
 
-  return serialize(parseInput(content, sourceFormat), targetFormat);
+  return serialize(await parseInput(content, sourceFormat, xsdSchema), targetFormat);
 }
 
 module.exports = { convert, formats };
