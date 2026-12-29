@@ -3,6 +3,11 @@
 Application Node.js avec interface web et API REST pour convertir des données
 entre JSON, YAML, XML, CSV et TOML.
 
+## Conception
+
+Consultez le [diagramme d’architecture](docs/architecture.md) pour voir les
+composants de l’application et le parcours d’une conversion.
+
 ## Démarrage
 
 Prérequis : Node.js 18 ou plus récent.
