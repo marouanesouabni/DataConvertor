@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f8">
+    <meta name="description" content="Convertissez simplement vos données entre JSON, YAML, XML, CSV et TOML.">
+    <title>DataConvertor — vos données, en harmonie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="DataConvertor, accueil">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 10h17m0 0-4-4m4 4-4 4M25 22H8m0 0 4-4m-4 4 4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">data<span>convertor</span></span>
+        </a>
+        <div class="topbar-note"><span class="status-dot"></span> Simple, rapide et privé</div>
+      </header>
+
+      <main>
+        <section class="intro">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LE BON FORMAT, SANS EFFORT</div>
+          <h1>Vos données,<br><span>en harmonie.</span></h1>
+          <p>Convertissez vos données entre les formats les plus utilisés.<br class="desktop-break"> Clair, instantané, sans rien installer.</p>
+        </section>
+
+        <section class="converter-card" aria-label="Convertisseur de formats">
+          <div class="format-bar">
+            <label class="format-field">
+              <span class="field-label">FORMAT SOURCE</span>
+              <span class="select-wrap">
+                <span class="format-icon json-icon" id="source-format-icon" aria-hidden="true">{ }</span>
+                <select id="source-format" aria-label="Format source">
+                  <option value="json">JSON</option>
+                  <option value="yaml">YAML</option>
+                  <option value="xml">XML</option>
+                </select>
+                <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
+            </label>
+            <button class="swap-button" id="swap-formats" type="button" aria-label="Inverser les formats" title="Inverser les formats">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M7 7h12m0 0-3-3m3 3-3 3M17 17H5m0 0 3 3m-3-3 3-3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <label class="format-field">
+              <span class="field-label">FORMAT DE DESTINATION</span>
+              <span class="select-wrap">
+                <span class="format-icon yaml-icon" id="target-format-icon" aria-hidden="true">≋</span>
+                <select id="target-format" aria-label="Format de destination">
+                  <option value="yaml">YAML</option>
+                  <option value="json">JSON</option>
+                  <option value="xml">XML</option>
+                </select>
+                <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+              </span>
+            </label>
+          </div>
+
+          <div class="editor-grid">
+            <section class="editor-panel">
+              <div class="panel-heading">
+                <div><span class="panel-title">Vos données</span><span class="panel-subtitle">Collez ou saisissez votre contenu</span></div>
+                <span class="format-badge" id="source-badge">JSON</span>
+              </div>
+              <textarea id="source-input" spellcheck="false" aria-label="Données à convertir" placeholder="Saisissez vos données ici…">{
+  "nom": "Camille Martin",
+  "poste": "Designer produit",
+  "actif": true,
+  "competences": ["UI", "UX", "Design system"]
+}</textarea>
+              <div class="panel-footer">
+                <span id="input-count">0 caractères</span>
+                <button class="text-button" id="clear-input" type="button">Effacer</button>
+              </div>
+            </section>
+
+            <section class="editor-panel output-panel">
+              <div class="panel-heading">
+                <div><span class="panel-title">Résultat</span><span class="panel-subtitle">Votre contenu converti apparaît ici</span></div>
+                <span class="format-badge output-badge" id="target-badge">YAML</span>
+              </div>
+              <textarea id="output" spellcheck="false" aria-label="Résultat de la conversion" placeholder="Votre résultat apparaîtra ici…" readonly></textarea>
+              <div class="panel-footer">
+                <span id="output-count" aria-live="polite">Prêt à convertir</span>
+                <div class="output-actions">
+                  <button class="text-button" id="download-output" type="button" disabled>Télécharger</button>
+                  <button class="copy-button" id="copy-output" type="button" disabled aria-label="Copier le résultat">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="6" width="9" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M13 6V4.5A1.5 1.5 0 0 0 11.5 3h-7A1.5 1.5 0 0 0 3 4.5v9A1.5 1.5 0 0 0 4.5 15H7" stroke="currentColor" stroke-width="1.5"/></svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="convert-row">
+            <div class="privacy-note"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.8 13 4v3.3c0 3.2-2.1 5.5-5 6.9-2.9-1.4-5-3.7-5-6.9V4l5-2.2Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="m5.8 7.7 1.5 1.5 3-3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Vos données restent sur votre serveur.</div>
+            <button class="convert-button" id="convert-button" type="button">
+              <span>Convertir</span>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m0 0-4-4m4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        </section>
+
+        <div class="supported-note"><span class="supported-label">FORMATS DISPONIBLES</span><span>JSON</span><i></i><span>YAML</span><i></i><span>XML</span><i></i><span>CSV</span><i></i><span>TOML</span></div>
+      </main>
+      <footer><span>DataConvertor</span><span>Les données, simplement.</span></footer>
+    </div>
+  </body>
+</html>
